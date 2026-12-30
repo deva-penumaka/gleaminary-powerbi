@@ -1,0 +1,107 @@
+table FactSales
+	lineageTag: 4f0da280-6a00-4f7f-a08a-9b4e46770c6e
+
+	column DateKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f9e61340-f515-41cb-a571-2b8505438c2b
+		summarizeBy: none
+		sourceColumn: DateKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column StoreKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5f7f5829-976e-4d4d-a4c3-d44735f43796
+		summarizeBy: none
+		sourceColumn: StoreKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d70b98b8-cbd9-4952-84d9-09fd3a4045a6
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column AvailabilityKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3f1d0fae-9bff-4128-b614-660558e2b5c1
+		summarizeBy: none
+		sourceColumn: AvailabilityKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ActualSales
+		dataType: double
+		lineageTag: 4a749cc2-c8f2-4b65-bf32-833742e6e827
+		summarizeBy: sum
+		sourceColumn: ActualSales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column StockoutHours
+		dataType: int64
+		formatString: 0
+		lineageTag: 85eade0a-7200-4be9-8cf1-c780ed1c38dd
+		summarizeBy: sum
+		sourceColumn: StockoutHours
+
+		annotation SummarizationSetBy = Automatic
+
+	column DiscountRaw
+		dataType: double
+		lineageTag: 19279fa2-f5c1-48e3-aff8-d15751ea7ba7
+		summarizeBy: sum
+		sourceColumn: DiscountRaw
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ActivityFlag
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 5068a602-3114-4c45-aef8-a399f07ef455
+		summarizeBy: none
+		sourceColumn: ActivityFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactSales = m
+		mode: import
+		queryGroup: '02 Facts'
+		source =
+				let
+				    Source = Parquet.Document(
+				        File.Contents(
+				            WarehousePath & "\FactSales.parquet"
+				        )
+				    ),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"AvailabilityKey", Int64.Type}, {"StockoutHours", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

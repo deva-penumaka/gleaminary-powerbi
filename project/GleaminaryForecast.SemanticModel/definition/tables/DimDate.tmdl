@@ -1,0 +1,184 @@
+table DimDate
+	lineageTag: 4f025243-bf65-4c61-93d2-ef4fb521ec43
+	dataCategory: Time
+
+	column DateKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b039840c-4adb-4003-939d-1cf4c5e54e40
+		summarizeBy: none
+		sourceColumn: DateKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: Long Date
+		lineageTag: b5a371d4-8302-4850-b03b-aa49b18bf01c
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 8b8264f1-7556-46a9-a6e0-70d8c741321a
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = User
+
+	column Quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: d19848fc-9738-4c49-8a02-770f561461a7
+		summarizeBy: none
+		sourceColumn: Quarter
+
+		annotation SummarizationSetBy = User
+
+	column MonthNumber
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 253a4bf1-107f-44ad-9858-b47c929f258c
+		summarizeBy: none
+		sourceColumn: MonthNumber
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column MonthName
+		dataType: string
+		lineageTag: 1483c42d-416e-45a3-aa9a-8d72cc6c7a00
+		summarizeBy: none
+		sourceColumn: MonthName
+		sortByColumn: MonthNumber
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearMonth
+		dataType: string
+		lineageTag: 8f2c833c-3468-44dd-b74c-53662e4930f1
+		summarizeBy: none
+		sourceColumn: YearMonth
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayOfMonth
+		dataType: int64
+		formatString: 0
+		lineageTag: 34dd0058-33cd-4919-ad2f-6ee362f9d0e3
+		summarizeBy: none
+		sourceColumn: DayOfMonth
+
+		annotation SummarizationSetBy = User
+
+	column DayOfWeekNumber
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d43e8eb8-c54f-43e5-8c6b-9b99b12496ef
+		summarizeBy: none
+		sourceColumn: DayOfWeekNumber
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column DayOfWeekName
+		dataType: string
+		lineageTag: 208c4489-3ef4-484e-9db0-827b77df80bd
+		summarizeBy: none
+		sourceColumn: DayOfWeekName
+		sortByColumn: DayOfWeekNumber
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column WeekStartDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c9104f63-6b23-4329-9aca-2d18bcdf1cd1
+		summarizeBy: none
+		sourceColumn: WeekStartDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ISOWeekNumber
+		dataType: int64
+		formatString: 0
+		lineageTag: a73b28e8-2043-4cf6-b37c-f258559d22e5
+		summarizeBy: none
+		sourceColumn: ISOWeekNumber
+
+		annotation SummarizationSetBy = User
+
+	column IsWeekend
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: b616a5fa-9a24-489a-8f24-16a7945be80e
+		summarizeBy: none
+		sourceColumn: IsWeekend
+
+		annotation SummarizationSetBy = Automatic
+
+	column HolidayFlag
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: d45fa364-2598-4660-acc6-8118a91011a8
+		summarizeBy: none
+		sourceColumn: HolidayFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsEvaluationPeriod
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 3b343404-c4b2-43a9-92b9-c81a7caff15c
+		summarizeBy: none
+		sourceColumn: IsEvaluationPeriod
+
+		annotation SummarizationSetBy = Automatic
+
+	column ForecastEvaluationWeekStart
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 04ac0918-02ae-407d-89de-9e8c4a911bc5
+		summarizeBy: none
+		sourceColumn: ForecastEvaluationWeekStart
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition DimDate = m
+		mode: import
+		queryGroup: '01 Dimensions'
+		source =
+				let
+				    Source = Parquet.Document(
+				        File.Contents(
+				            WarehousePath & "\DimDate.parquet"
+				        )
+				    )
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

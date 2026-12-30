@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "GleaminaryForecast"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "39c1fad9-52e8-4ec5-ada6-6e6ebca00b7b"
+  }
+}

@@ -1,0 +1,36 @@
+relationship b6e54ccd-7065-660e-1aa0-5c48ced80380
+	fromColumn: FactSales.DateKey
+	toColumn: DimDate.DateKey
+
+relationship c0830faf-6e69-17a2-53a0-ddce76511d57
+	fromColumn: FactForecast.DateKey
+	toColumn: DimDate.DateKey
+
+relationship 33fe99af-ccb2-b34b-a8f7-8e9a42b03765
+	fromColumn: FactSales.ProductKey
+	toColumn: DimProduct.ProductKey
+
+relationship dd200c39-87d5-d5b4-2d8b-0fdba20ec79e
+	fromColumn: FactForecast.ProductKey
+	toColumn: DimProduct.ProductKey
+
+relationship 68ee72bc-ae38-18c8-1b94-d568d0136a91
+	fromColumn: FactSales.StoreKey
+	toColumn: DimStore.StoreKey
+
+relationship 542af71b-04b1-9516-6519-7e272fe70059
+	fromColumn: FactForecast.StoreKey
+	toColumn: DimStore.StoreKey
+
+relationship 4f98230d-dccc-590f-2360-8ad74ef82968
+	fromColumn: FactSales.AvailabilityKey
+	toColumn: DimAvailability.AvailabilityKey
+
+relationship b691028f-c745-5cac-a67d-13e8817c7f8a
+	fromColumn: FactForecast.AvailabilityKey
+	toColumn: DimAvailability.AvailabilityKey
+
+relationship 7baa5dd8-b43d-01e5-73d2-fbee8d545ea5
+	fromColumn: FactForecast.ModelKey
+	toColumn: DimModel.ModelKey
+

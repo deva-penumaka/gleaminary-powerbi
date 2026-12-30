@@ -1,0 +1,7 @@
+# Preserve upstream checksums and Desktop's saved byte representation.
+vendor/microsoft/*.json -text
+project/** -text
+*.png binary
+*.py text eol=lf
+*.yml text eol=lf
+*.md text eol=lf

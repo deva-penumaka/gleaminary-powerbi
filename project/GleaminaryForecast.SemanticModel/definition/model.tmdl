@@ -1,0 +1,38 @@
+model Model
+	culture: en-CA
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-CA
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+queryGroup '00 Parameters'
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup '01 Dimensions'
+
+	annotation PBI_QueryGroupOrder = 1
+
+queryGroup '02 Facts'
+
+	annotation PBI_QueryGroupOrder = 2
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["WarehousePath","DimAvailability","DimDate","DimModel","DimProduct","DimStore","FactSales","FactForecast","_Measures"]
+
+annotation PBI_ProTooling = ["DaxQueryView_Desktop","DevMode"]
+
+ref table DimAvailability
+ref table DimDate
+ref table DimModel
+ref table DimProduct
+ref table DimStore
+ref table FactSales
+ref table FactForecast
+ref table _Measures
+
+ref cultureInfo en-CA
+

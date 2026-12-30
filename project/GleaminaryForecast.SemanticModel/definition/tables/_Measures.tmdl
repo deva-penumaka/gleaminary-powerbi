@@ -1,0 +1,450 @@
+table _Measures
+	lineageTag: 5ee63cee-610e-44a7-930e-5e409e6d30d1
+
+	measure 'Historical Sales' = ```
+			
+			        SUM(FactSales[ActualSales])
+			```
+		formatString: #,0.00
+		displayFolder: 01 Sales
+		lineageTag: 9a439eda-bad1-4181-8ec8-8b756c247e76
+
+	measure 'Evaluation Actual Sales' = ```
+			
+			        IF(
+			            HASONEVALUE(DimModel[ModelKey]),
+			            SUM(FactForecast[ActualSales])
+			        )
+			```
+		formatString: #,0.00
+		displayFolder: 01 Sales
+		lineageTag: 5bca3a0c-a2ae-407b-a95e-bac15b1e2f7e
+
+	measure 'Forecast Sales' = ```
+			
+			        IF(
+			            HASONEVALUE(DimModel[ModelKey]),
+			            SUM(FactForecast[ForecastSales])
+			        )
+			```
+		formatString: #,0.00
+		displayFolder: 01 Sales
+		lineageTag: 688e0a31-8214-45f0-b620-349345c59000
+
+	measure 'Evaluated Observations' = ```
+			
+			        IF(
+			            HASONEVALUE(DimModel[ModelKey]),
+			            COUNTROWS(FactForecast)
+			        )
+			```
+		formatString: #,0
+		displayFolder: 02 Forecast Performance
+		lineageTag: a6c96dd2-6897-4cb4-b901-5e046e5c98cf
+
+	measure 'Total Absolute Error' = ```
+			
+			        IF(
+			            HASONEVALUE(DimModel[ModelKey]),
+			            SUM(FactForecast[AbsoluteError])
+			        )
+			```
+		formatString: #,0.00
+		displayFolder: 03 Forecast Errors
+		lineageTag: ba3f0f75-e2f4-4bc9-a982-86537a173f0e
+
+	measure 'Total Signed Error' = ```
+			
+			        IF(
+			            HASONEVALUE(DimModel[ModelKey]),
+			            SUM(FactForecast[SignedError])
+			        )
+			```
+		formatString: #,0.00
+		displayFolder: 03 Forecast Errors
+		lineageTag: e9c22910-71a6-4e69-b100-b72f9b65bc30
+
+	measure 'Forecast WAPE' = ```
+			
+			        DIVIDE(
+			            [Total Absolute Error],
+			            [Evaluation Actual Sales]
+			        )
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 02 Forecast Performance
+		lineageTag: d1cd4269-f944-42f2-9f9d-e81f54887c69
+
+	measure 'Forecast Bias' = ```
+			
+			        DIVIDE(
+			            [Total Signed Error],
+			            [Evaluation Actual Sales]
+			        )
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 02 Forecast Performance
+		lineageTag: dfb599db-a6a6-49a4-89d9-3d3a5d98e29c
+
+	measure 'Baseline WAPE' = ```
+			
+			        CALCULATE(
+			            [Forecast WAPE],
+			            REMOVEFILTERS(DimModel),
+			            DimModel[ModelName] = "4-week average"
+			        )
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 04 Benchmarking
+		lineageTag: a582bdae-7a99-4e22-86a5-cfab61f016c3
+
+	measure 'Relative WAPE Reduction' = ```
+			
+			        VAR BaselineWAPE = [Baseline WAPE]
+			        VAR SelectedWAPE = [Forecast WAPE]
+			        RETURN
+			            IF(
+			                NOT ISBLANK(SelectedWAPE)
+			                    && NOT ISBLANK(BaselineWAPE),
+			                DIVIDE(
+			                    BaselineWAPE - SelectedWAPE,
+			                    BaselineWAPE
+			                )
+			            )
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 04 Benchmarking
+		lineageTag: 5e0e0f6e-e48e-4eb3-a086-ee76507e8744
+
+	measure 'WAPE Improvement PP' = ```
+			
+			        VAR BaselineWAPE = [Baseline WAPE]
+			        VAR SelectedWAPE = [Forecast WAPE]
+			        RETURN
+			            IF(
+			                NOT ISBLANK(SelectedWAPE)
+			                    && NOT ISBLANK(BaselineWAPE),
+			                (BaselineWAPE - SelectedWAPE) * 100
+			            )
+			```
+		formatString: 0.000
+		displayFolder: 04 Benchmarking
+		lineageTag: 0314909f-3a98-481b-97f6-545a0f23b333
+
+	measure 'Sales Observations' = ```
+			
+			        COUNTROWS(FactSales)
+			```
+		formatString: 0
+		displayFolder: 05 Stockout Intelligence
+		lineageTag: e20cbf8e-c0a2-478f-89d4-28188376904c
+
+	measure 'Stockout Observations' = ```
+			
+			        COALESCE(
+			            CALCULATE(
+			                [Sales Observations],
+			                KEEPFILTERS(FactSales[StockoutHours] > 0)
+			            ),
+			            0
+			        )
+			```
+		formatString: 0
+		displayFolder: 05 Stockout Intelligence
+		lineageTag: bbf4c9e8-8c84-4b3b-842f-0e075a1dd143
+
+	measure 'No Stockout Observations' = ```
+			
+			        COALESCE(
+			            CALCULATE(
+			                [Sales Observations],
+			                KEEPFILTERS(FactSales[StockoutHours] = 0)
+			            ),
+			            0
+			        )
+			```
+		formatString: 0
+		displayFolder: 05 Stockout Intelligence
+		lineageTag: 5795f533-37b0-447b-9ad9-f300f4ae8211
+
+	measure 'Stockout Rate' = ```
+			
+			        DIVIDE(
+			            [Stockout Observations],
+			            [Sales Observations]
+			        )
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 05 Stockout Intelligence
+		lineageTag: da4bcd51-ed38-42eb-9108-92cd7e629ebb
+
+	measure 'No Stockout Rate' = ```
+			
+			        DIVIDE(
+			            [No Stockout Observations],
+			            [Sales Observations]
+			        )
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 05 Stockout Intelligence
+		lineageTag: c3aba525-3d91-47d9-b6f9-0fbd242df553
+
+	measure 'Total Stockout Hours' = ```
+			
+			        SUM(FactSales[StockoutHours])
+			```
+		formatString: 0
+		displayFolder: 05 Stockout Intelligence
+		lineageTag: 03a6c849-542b-46b7-98d3-2ff28fef3980
+
+	measure 'Average Hours per Stockout Day' = ```
+			
+			        DIVIDE(
+			            [Total Stockout Hours],
+			            [Stockout Observations]
+			        )
+			```
+		formatString: 0.00
+		displayFolder: 05 Stockout Intelligence
+		lineageTag: e1df5e8a-90dc-4a24-a696-b783d901587d
+
+	measure 'Absolute Forecast Bias' = ```
+			
+			        VAR BiasValue = [Forecast Bias]
+			        RETURN
+			            IF(
+			                NOT ISBLANK(BiasValue),
+			                ABS(BiasValue)
+			            )
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 06 Planning Exceptions
+		lineageTag: f83dbceb-ba31-4f36-8a36-083dff2a317a
+
+	measure 'Forecast Direction' = ```
+			
+			        VAR BiasValue = [Forecast Bias]
+			        RETURN
+			            SWITCH(
+			                TRUE(),
+			                ISBLANK(BiasValue), BLANK(),
+			                BiasValue < 0, "Underforecast",
+			                BiasValue > 0, "Overforecast",
+			                "On target"
+			            )
+			```
+		displayFolder: 06 Planning Exceptions
+		lineageTag: 818b1b6b-8c78-4ecc-bc73-6ae0fa6fd985
+
+	measure 'Daily Exception Priority' = ```
+			
+			        VAR AbsBias = [Absolute Forecast Bias]
+			        RETURN
+			            IF(
+			                HASONEVALUE(DimDate[Date]),
+			                SWITCH(
+			                    TRUE(),
+			                    ISBLANK(AbsBias), BLANK(),
+			                    AbsBias >= 0.10, "High",
+			                    AbsBias >= 0.05, "Review",
+			                    "Routine"
+			                )
+			            )
+			```
+		displayFolder: 06 Planning Exceptions
+		lineageTag: 6d37b626-9737-4439-b5e1-8f61cadddca0
+
+	measure 'High Priority Days' = ```
+			
+			        IF(
+			            HASONEVALUE(DimModel[ModelKey]),
+			            COALESCE(
+			                COUNTROWS(
+			                    FILTER(
+			                        VALUES(DimDate[Date]),
+			                        [Daily Exception Priority] = "High"
+			                    )
+			                ),
+			                0
+			            )
+			        )
+			```
+		formatString: 0
+		displayFolder: 06 Planning Exceptions
+		lineageTag: a3cedcdc-820a-4cee-8865-3c778f2885da
+
+	measure 'Review Days' = ```
+			
+			        IF(
+			            HASONEVALUE(DimModel[ModelKey]),
+			            COALESCE(
+			                COUNTROWS(
+			                    FILTER(
+			                        VALUES(DimDate[Date]),
+			                        [Daily Exception Priority] = "Review"
+			                    )
+			                ),
+			                0
+			            )
+			        )
+			```
+		formatString: 0
+		displayFolder: 06 Planning Exceptions
+		lineageTag: 9fbc7ecc-fc89-4063-9b41-3eccce915ec0
+
+	measure 'Routine Days' = ```
+			
+			        IF(
+			            HASONEVALUE(DimModel[ModelKey]),
+			            COALESCE(
+			                COUNTROWS(
+			                    FILTER(
+			                        VALUES(DimDate[Date]),
+			                        [Daily Exception Priority] = "Routine"
+			                    )
+			                ),
+			                0
+			            )
+			        )
+			```
+		formatString: 0
+		displayFolder: 06 Planning Exceptions
+		lineageTag: 8fd8b36c-d4cd-4a72-bf75-6ee3d6efd119
+
+	measure 'Largest Daily Underforecast' = ```
+			
+			        VAR WorstError =
+			            MINX(
+			                VALUES(DimDate[Date]),
+			                [Total Signed Error]
+			            )
+			        RETURN
+			            IF(
+			                NOT ISBLANK(WorstError),
+			                MAX(0, -WorstError)
+			            )
+			```
+		formatString: #,0.00
+		displayFolder: 06 Planning Exceptions
+		lineageTag: d8e29700-de0b-4655-a10f-e7c7a9575c87
+
+	measure 'Largest Daily Overforecast' = ```
+			
+			        VAR LargestError =
+			            MAXX(
+			                VALUES(DimDate[Date]),
+			                [Total Signed Error]
+			            )
+			        RETURN
+			            IF(
+			                NOT ISBLANK(LargestError),
+			                MAX(0, LargestError)
+			            )
+			```
+		formatString: #,0.00
+		displayFolder: 06 Planning Exceptions
+		lineageTag: 3c8d574b-2b61-45ac-ae21-263dd8ac92fa
+
+	measure 'Product Error Rank' = ```
+			
+			        VAR CurrentError = [Total Absolute Error]
+			        RETURN
+			            IF(
+			                ISINSCOPE(DimProduct[ProductLabel])
+			                    && NOT ISBLANK(CurrentError),
+			                RANKX(
+			                    ALLSELECTED(DimProduct[ProductLabel]),
+			                    ROUND([Total Absolute Error], 6),
+			                    ROUND(CurrentError, 6),
+			                    DESC,
+			                    DENSE
+			                )
+			            )
+			```
+		formatString: 0
+		displayFolder: 07 Rankings
+		lineageTag: ec5615ee-4a2c-4910-a6fe-f47bdec9677c
+
+	measure 'Store Error Rank' = ```
+			
+			        VAR CurrentError = [Total Absolute Error]
+			        RETURN
+			            IF(
+			                ISINSCOPE(DimStore[StoreLabel])
+			                    && NOT ISBLANK(CurrentError),
+			                RANKX(
+			                    ALLSELECTED(DimStore[StoreLabel]),
+			                    ROUND([Total Absolute Error], 6),
+			                    ROUND(CurrentError, 6),
+			                    DESC,
+			                    DENSE
+			                )
+			            )
+			```
+		formatString: 0
+		displayFolder: 07 Rankings
+		lineageTag: 4da2007c-be99-4cac-b03b-7eecc4452d14
+
+	measure 'Product Stockout Rank' = ```
+			
+			        VAR CurrentHours = [Total Stockout Hours]
+			        RETURN
+			            IF(
+			                ISINSCOPE(DimProduct[ProductLabel])
+			                    && CurrentHours > 0,
+			                RANKX(
+			                    ALLSELECTED(DimProduct[ProductLabel]),
+			                    [Total Stockout Hours],
+			                    CurrentHours,
+			                    DESC,
+			                    DENSE
+			                )
+			            )
+			```
+		formatString: 0
+		displayFolder: 07 Rankings
+		lineageTag: 882410d4-ce31-4c9f-b7a8-205be993a1ba
+
+	measure 'Store Stockout Rank' = ```
+			
+			        VAR CurrentHours = [Total Stockout Hours]
+			        RETURN
+			            IF(
+			                ISINSCOPE(DimStore[StoreLabel])
+			                    && CurrentHours > 0,
+			                RANKX(
+			                    ALLSELECTED(DimStore[StoreLabel]),
+			                    [Total Stockout Hours],
+			                    CurrentHours,
+			                    DESC,
+			                    DENSE
+			                )
+			            )
+			```
+		formatString: 0
+		displayFolder: 07 Rankings
+		lineageTag: 99c9f056-6b98-470d-b28e-6dc229093e8a
+
+	column Column1
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ae0a749d-068e-44db-a549-1e7f347fc271
+		summarizeBy: sum
+		sourceColumn: Column1
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WMlSKjQUA", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,80 @@
+table DimModel
+	lineageTag: 4feeb10a-a3ae-42eb-a922-a1e6ddf15c19
+
+	column ModelKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a0c35f67-69d5-42fa-8e73-927d9c65b459
+		summarizeBy: none
+		sourceColumn: ModelKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ModelName
+		dataType: string
+		lineageTag: c6c2a0b0-2297-4937-8335-5c7d6c27ce6c
+		summarizeBy: none
+		sourceColumn: ModelName
+		sortByColumn: DisplayOrder
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column ModelFamily
+		dataType: string
+		lineageTag: afc92d66-335a-4051-86d3-b97f759c8d77
+		summarizeBy: none
+		sourceColumn: ModelFamily
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsBaseline
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 9631d6f1-9864-4869-a291-d19aa7bbd5e3
+		summarizeBy: none
+		sourceColumn: IsBaseline
+
+		annotation SummarizationSetBy = Automatic
+
+	column DisplayOrder
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 15824e91-65d5-4c18-9139-4ecebb033bc7
+		summarizeBy: none
+		sourceColumn: DisplayOrder
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		lineageTag: 3dfe5ba0-a18c-4ed3-a1f9-17599c2ba9c4
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimModel = m
+		mode: import
+		queryGroup: '01 Dimensions'
+		source =
+				let
+				    Source = Parquet.Document(
+				        File.Contents(
+				            WarehousePath & "\DimModel.parquet"
+				        )
+				    )
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

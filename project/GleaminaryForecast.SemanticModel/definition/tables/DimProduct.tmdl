@@ -1,0 +1,83 @@
+table DimProduct
+	lineageTag: 905bccc6-6c15-46df-baf9-8a69b460f847
+
+	column ProductKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3d2428fd-81e0-46f5-bbe8-1a34cfb6d859
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductID
+		dataType: int64
+		formatString: 0
+		lineageTag: 6c2450ba-f547-447c-a275-a85de9793557
+		summarizeBy: none
+		sourceColumn: ProductID
+
+		annotation SummarizationSetBy = User
+
+	column ProductLabel
+		dataType: string
+		lineageTag: 8f5f2fe8-2a90-4991-94a1-2cb9a385e335
+		summarizeBy: none
+		sourceColumn: ProductLabel
+
+		annotation SummarizationSetBy = Automatic
+
+	column FirstCategoryID
+		dataType: int64
+		formatString: 0
+		lineageTag: 9f369ebb-bb39-46a8-bd04-39646ff8cf1d
+		summarizeBy: none
+		sourceColumn: FirstCategoryID
+
+		annotation SummarizationSetBy = User
+
+	column SecondCategoryID
+		dataType: int64
+		formatString: 0
+		lineageTag: d2a52037-4770-4e5f-add9-c429e51f29c5
+		summarizeBy: none
+		sourceColumn: SecondCategoryID
+
+		annotation SummarizationSetBy = User
+
+	column ThirdCategoryID
+		dataType: int64
+		formatString: 0
+		lineageTag: fa0914dc-915f-4d7b-b21d-227fb88a3cbb
+		summarizeBy: none
+		sourceColumn: ThirdCategoryID
+
+		annotation SummarizationSetBy = User
+
+	hierarchy 'Product Hierarchy'
+		lineageTag: 63c87d75-55e7-420a-861c-0b9821082b9b
+
+		level FirstCategoryID
+			lineageTag: db790dab-7d6a-40ad-8c68-c7399ab1790b
+			column: FirstCategoryID
+
+	partition DimProduct = m
+		mode: import
+		queryGroup: '01 Dimensions'
+		source =
+				let
+				    Source = Parquet.Document(
+				        File.Contents(
+				            WarehousePath & "\DimProduct.parquet"
+				        )
+				    )
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

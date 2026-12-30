@@ -1,0 +1,94 @@
+// Open a new DAX query in Desktop. Run the entire file without saving it to the model.
+DEFINE
+    VAR Evaluation = TREATAS ( { TRUE () }, DimDate[IsEvaluationPeriod] )
+    VAR Gradient = TREATAS ( { "Gradient boosting" }, DimModel[ModelName] )
+    VAR JuneWeek = TREATAS ( { DATE ( 2024, 6, 19 ) }, DimDate[ForecastEvaluationWeekStart] )
+
+EVALUATE
+    CALCULATETABLE (
+        ROW (
+            "WAPE", [Forecast WAPE],
+            "Bias", [Forecast Bias],
+            "Relative reduction", [Relative WAPE Reduction],
+            "Stockout rate", [Stockout Rate],
+            "Observations", [Sales Observations],
+            "Affected", [Stockout Observations],
+            "Hours", [Total Stockout Hours],
+            "Hours per affected observation", [Average Hours per Stockout Day]
+        ),
+        Evaluation, Gradient
+    )
+
+EVALUATE
+    SUMMARIZECOLUMNS (
+        DimModel[ModelName], Evaluation,
+        "Observations", [Evaluated Observations],
+        "WAPE", [Forecast WAPE],
+        "4-week WAPE", [Baseline WAPE],
+        "Improvement in pp", [WAPE Improvement PP],
+        "Bias", [Forecast Bias],
+        "Absolute error", [Total Absolute Error]
+    )
+
+EVALUATE
+    SUMMARIZECOLUMNS (
+        DimDate[ForecastEvaluationWeekStart], Evaluation, Gradient,
+        "WAPE", [Forecast WAPE], "4-week WAPE", [Baseline WAPE], "Bias", [Forecast Bias]
+    )
+ORDER BY DimDate[ForecastEvaluationWeekStart]
+
+EVALUATE
+    SUMMARIZECOLUMNS (
+        FactForecast[ForecastHorizonDay], Evaluation, Gradient,
+        "WAPE", [Forecast WAPE], "Absolute error", [Total Absolute Error]
+    )
+ORDER BY FactForecast[ForecastHorizonDay]
+
+EVALUATE
+    CALCULATETABLE (
+        TOPN (
+            10,
+            SUMMARIZECOLUMNS (
+                DimProduct[ProductLabel],
+                "Error rank", [Product Error Rank], "WAPE", [Forecast WAPE],
+                "Error", [Total Absolute Error], "Hours rank", [Product Stockout Rank]
+            ),
+            [Error], DESC, DimProduct[ProductLabel], ASC
+        ),
+        Evaluation, Gradient
+    )
+ORDER BY [Error] DESC
+
+EVALUATE
+    CALCULATETABLE (
+        TOPN (
+            10,
+            SUMMARIZECOLUMNS (
+                DimStore[StoreLabel],
+                "Error rank", [Store Error Rank], "WAPE", [Forecast WAPE],
+                "Error", [Total Absolute Error], "Hours rank", [Store Stockout Rank]
+            ),
+            [Error], DESC, DimStore[StoreLabel], ASC
+        ),
+        Evaluation, Gradient
+    )
+ORDER BY [Error] DESC
+
+EVALUATE
+    CALCULATETABLE (
+        ROW (
+            "Bias", [Forecast Bias], "High", [High Priority Days], "Review", [Review Days],
+            "Routine", [Routine Days], "Under", [Largest Daily Underforecast],
+            "Over", [Largest Daily Overforecast]
+        ),
+        Evaluation, Gradient, JuneWeek
+    )
+
+EVALUATE
+    SUMMARIZECOLUMNS (
+        DimDate[Date], Evaluation, Gradient, JuneWeek,
+        "Actual", [Evaluation Actual Sales], "Forecast", [Forecast Sales],
+        "Signed error", [Total Signed Error], "Bias", [Forecast Bias],
+        "Direction", [Forecast Direction], "Priority", [Daily Exception Priority]
+    )
+ORDER BY DimDate[Date]

@@ -1,0 +1,87 @@
+{
+  "name": "Gleaminary | Fresh Retail",
+  "dataColors": [
+    "#78F5CE",
+    "#FFCA74",
+    "#57C5FF",
+    "#FF938B",
+    "#BBACFF",
+    "#00DCD4",
+    "#F8ABDA",
+    "#96B7CF"
+  ],
+  "background": "#020E22",
+  "foreground": "#F4F9FF",
+  "secondaryBackground": "#091C32",
+  "secondLevelElements": "#B6CBE0",
+  "thirdLevelElements": "#87A7C4",
+  "fourthLevelElements": "#244058",
+  "tableAccent": "#78F5CE",
+  "good": "#78F5CE",
+  "bad": "#FF938B",
+  "neutral": "#FFCA74",
+  "hyperlink": "#78F5CE",
+  "textClasses": {
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 11,
+      "color": "#B6CBE0"
+    },
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 14,
+      "color": "#F4F9FF"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 26,
+      "color": "#F4F9FF"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 12,
+      "color": "#F4F9FF"
+    }
+  },
+  "visualStyles": {
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#020E22"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    },
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": false
+          }
+        ],
+        "border": [
+          {
+            "show": false
+          }
+        ],
+        "title": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#F4F9FF"
+              }
+            },
+            "fontSize": 14,
+            "fontFamily": "Segoe UI Semibold"
+          }
+        ]
+      }
+    }
+  }
+}

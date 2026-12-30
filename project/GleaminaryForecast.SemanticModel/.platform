@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "GleaminaryForecast"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "578960b4-bb50-478c-8159-2ab3e513bb97"
+  }
+}

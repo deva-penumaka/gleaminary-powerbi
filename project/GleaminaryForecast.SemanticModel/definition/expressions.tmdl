@@ -1,0 +1,9 @@
+/// Local directory containing the validated Gleaminary forecasting warehouse
+expression WarehousePath = "C:\Data\Gleaminary\powerbi" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 89d905c9-69b6-4584-bd5f-a4c42bd1e828
+	queryGroup: '00 Parameters'
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+

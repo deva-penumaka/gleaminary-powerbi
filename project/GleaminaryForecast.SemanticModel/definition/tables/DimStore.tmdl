@@ -1,0 +1,73 @@
+table DimStore
+	lineageTag: 5de3b2ed-95d7-411b-8c20-a39b9bb74d61
+
+	column StoreKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a77f7b52-0f01-4b50-b7b5-b511206821c4
+		summarizeBy: none
+		sourceColumn: StoreKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column StoreID
+		dataType: int64
+		formatString: 0
+		lineageTag: e7a50645-29f4-4c22-9a62-6c76bdf568b7
+		summarizeBy: none
+		sourceColumn: StoreID
+
+		annotation SummarizationSetBy = User
+
+	column CityID
+		dataType: int64
+		formatString: 0
+		lineageTag: 656dd016-a3ec-490e-ab3f-d484a5c72aa7
+		summarizeBy: none
+		sourceColumn: CityID
+
+		annotation SummarizationSetBy = User
+
+	column StoreLabel
+		dataType: string
+		lineageTag: 54a4557c-7503-4c3e-92cd-3b3f023148e6
+		summarizeBy: none
+		sourceColumn: StoreLabel
+
+		annotation SummarizationSetBy = Automatic
+
+	column CityLabel
+		dataType: string
+		lineageTag: c314935a-9713-420a-a182-acdbfa31c88d
+		summarizeBy: none
+		sourceColumn: CityLabel
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'Store Hierarchy'
+		lineageTag: 70d3cef1-429c-4691-905b-b7d767c4098f
+
+		level CityLabel
+			lineageTag: 1b9fcb9e-8c3a-4ca9-9c21-1671c9bb5d36
+			column: CityLabel
+
+	partition DimStore = m
+		mode: import
+		queryGroup: '01 Dimensions'
+		source =
+				let
+				    Source = Parquet.Document(
+				        File.Contents(
+				            WarehousePath & "\DimStore.parquet"
+				        )
+				    )
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

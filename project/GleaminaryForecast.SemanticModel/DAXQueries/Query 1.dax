@@ -1,0 +1,34 @@
+// Welcome to DAX query view! Learn more about DAX queries at https://aka.ms/dax-queries.
+// Right-click on tables, columns, or measures in the data pane to access quick queries, or ask Copilot for help writing DAX.
+EVALUATE
+
+CALCULATETABLE(
+    TOPN(
+        10,
+        SUMMARIZECOLUMNS(
+            DimStore[StoreLabel],
+            "Error Rank",
+                [Store Error Rank],
+            "Absolute Error",
+                ROUND([Total Absolute Error], 2),
+            "WAPE %",
+                ROUND([Forecast WAPE] * 100, 2),
+            "Bias %",
+                ROUND([Forecast Bias] * 100, 2),
+            "Stockout Hours",
+                [Total Stockout Hours],
+            "Stockout Rank",
+                [Store Stockout Rank]
+        ),
+        [Error Rank], ASC,
+        DimStore[StoreLabel], ASC
+    ),
+    DimModel[ModelName] = "Gradient boosting",
+    DATESBETWEEN(
+        DimDate[Date],
+        DATE(2024, 5, 29),
+        DATE(2024, 7, 2)
+    )
+)
+
+ORDER BY [Error Rank] ASC

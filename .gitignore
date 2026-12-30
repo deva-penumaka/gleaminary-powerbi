@@ -1,0 +1,80 @@
+# Desktop source is shareable. Keep local state and imported data out.
+*.[pP][bB][iI][xX]
+*.[aA][bB][fF]
+*.pbix.lock
+*.pbit
+**/.pbi/*
+!**/*.SemanticModel/.pbi/editorSettings.json
+localSettings.json
+unappliedChanges.json
+AnalysisServicesWorkspaces/
+
+# Saved scratch tabs (empty, local PowerShell, and a duplicate of scripts/verify.dax)
+/project/GleaminaryForecast.SemanticModel/DAXQueries/Query 2.dax
+/project/GleaminaryForecast.SemanticModel/DAXQueries/Query 3.dax
+/project/GleaminaryForecast.SemanticModel/DAXQueries/Query 4.dax
+
+# Local snapshots and data
+/publication/
+backups/
+raw/
+data/raw/
+data/processed/
+warehouse/
+output/powerbi/
+*.parquet
+*.csv
+*.tsv
+*.xlsx
+*.feather
+*.sqlite*
+*.db
+*.duckdb
+*.zip
+*.7z
+
+# Interpreter and editor state
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.vs/
+.vscode/
+.idea/
+*.code-workspace
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.temp
+*.bak
+*.swp
+~$*
+*~
+tmp/
+temp/
+
+# Environment and credentials
+.env
+.env.*
+!.env.example
+.aws/
+.azure/
+.ssh/
+.netrc
+.npmrc
+.pypirc
+secrets/
+credentials/
+credentials*.json
+secrets*.json
+service-account*.json
+*.pem
+*.key
+*.pfx
+*.p12

@@ -1,0 +1,142 @@
+table FactForecast
+	lineageTag: 53dadef4-f834-415d-b797-e27d9a725a0e
+
+	column DateKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6b8fb775-0d2c-4879-9940-aca56a27aa9c
+		summarizeBy: none
+		sourceColumn: DateKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column StoreKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5393b307-6c67-434c-bd77-fa5602147337
+		summarizeBy: none
+		sourceColumn: StoreKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 351a7427-5ce0-44b0-85f9-fa72b01637c6
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ModelKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: cdaf1471-0218-44a3-a49a-e82de8c1c89f
+		summarizeBy: none
+		sourceColumn: ModelKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column AvailabilityKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ec936c0b-63f4-4d3e-985c-c974ce872207
+		summarizeBy: none
+		sourceColumn: AvailabilityKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ForecastOriginDateKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d21f0299-15bf-42d5-bb7b-f366a3dceb6d
+		summarizeBy: none
+		sourceColumn: ForecastOriginDateKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column ForecastHorizonDay
+		dataType: int64
+		formatString: 0
+		lineageTag: cf5e0376-47ea-42ca-ad52-87623d8522fb
+		summarizeBy: none
+		sourceColumn: ForecastHorizonDay
+
+		annotation SummarizationSetBy = User
+
+	column ActualSales
+		dataType: double
+		lineageTag: c02bdcaa-4cdd-4f6c-9907-394cc90c29aa
+		summarizeBy: sum
+		sourceColumn: ActualSales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ForecastSales
+		dataType: double
+		lineageTag: e215a3ee-68f4-4183-9ce4-5a6062654018
+		summarizeBy: sum
+		sourceColumn: ForecastSales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SignedError
+		dataType: double
+		lineageTag: fc3c0d3c-f0b0-4506-8087-5e090510d3c8
+		summarizeBy: sum
+		sourceColumn: SignedError
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AbsoluteError
+		dataType: double
+		lineageTag: b35e263a-95f7-436e-b616-7fccfdc6ecf6
+		summarizeBy: sum
+		sourceColumn: AbsoluteError
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition FactForecast = m
+		mode: import
+		queryGroup: '02 Facts'
+		source =
+				let
+				    Source = Parquet.Document(
+				        File.Contents(
+				            WarehousePath & "\FactForecast.parquet"
+				        )
+				    ),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"ModelKey", Int64.Type}, {"AvailabilityKey", Int64.Type}, {"ForecastHorizonDay", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

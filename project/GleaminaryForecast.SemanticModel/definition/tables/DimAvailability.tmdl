@@ -1,0 +1,55 @@
+table DimAvailability
+	lineageTag: 89a12cff-fd59-42d9-9cb6-ff1ac610e08e
+
+	column AvailabilityKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0ed0407a-f949-450f-a150-4aea85e6ede5
+		summarizeBy: none
+		sourceColumn: AvailabilityKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column AvailabilityLabel
+		dataType: string
+		lineageTag: c7997f7d-0415-4018-a804-c9fcc4ef7ee8
+		summarizeBy: none
+		sourceColumn: AvailabilityLabel
+		sortByColumn: DisplayOrder
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column DisplayOrder
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7090142a-cebd-49a3-b0cf-8e8320dc1a1b
+		summarizeBy: none
+		sourceColumn: DisplayOrder
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	partition DimAvailability = m
+		mode: import
+		queryGroup: '01 Dimensions'
+		source =
+				let
+				    Source = Parquet.Document(
+				        File.Contents(
+				            WarehousePath & "\DimAvailability.parquet"
+				        )
+				    )
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
